@@ -2,3 +2,12 @@ User's guide for the CECDSS Web Application, accessible via the public CECDSS We
 
 # Home Page
 
+# Map Layers
+
+# Selecting Facility & Biomass Locations
+
+# Details and defaults
+
+# Running the Model
+
+# Interpreting Results
