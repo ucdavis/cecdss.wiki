@@ -23,7 +23,7 @@ The project contains three main repositories:
    - [Troubleshooting](#troubleshooting)
 4. [Frontend installation (cecdss)](#frontend-installation-cecdss)
    - [Set up the environment](#1-set-up-the-environment)
-   - [Choose your backend](#2-choose-your-backend)
+   - [Create .env and choose your backend](#2-choose-your-backend)
    - [Run the app locally](#3-run-the-app-locally)
    - [Other options for advance users](#4-other-options-for-advance-users)
 5. [Backend Installation (cecdss-backend)](#backend-installation-cecdss-backend)
@@ -159,9 +159,16 @@ cd cecdss
 npm install
 ```
 
-### [2. Choose your backend](#2-choose-your-backend)
+### [2. Create .env and choose your backend](#2-choose-your-backend)
 
-This web front-end relies on the backend project [https://github.com/ucdavis/cecdss-backend](https://github.com/ucdavis/cecdss-backend) to be running and accessible.  By default the backend is expected to be running at localhost:3000 but this can be changed in [config.ts](https://github.com/ucdavis/cecdss/blob/master/src/components/Shared/config.ts) file. You can point to the production backend by making `LOCAL_DEVEOPMENT_MODE = false`.
+In the root of the project (`cecdss`) and not the `src` folder create a `.env` file. Add the below variables to the file.
+
+```
+REACT_APP_BACKEND_BASE_API=https://cecdss-backend-v2.azurewebsites.net/
+REACT_APP_LOCAL_DEVELOPMENT_MODE=false
+```
+
+This web front-end relies on the backend project [https://github.com/ucdavis/cecdss-backend](https://github.com/ucdavis/cecdss-backend) to be running and accessible.  By default the backend is expected to be running at localhost:3000 but this can be changed in [config.ts](https://github.com/ucdavis/cecdss/blob/master/src/components/Shared/config.ts) file. You can point to the production backend by making `REACT_APP_LOCAL_DEVELOPMENT_MODE = false` in the `.env` file.
 
 ### [3. Run the app locally](#3-run-the-app-locally)
 
@@ -330,7 +337,7 @@ TREATED_OUT_FILE | Where to create the output file | `none`
 OSRM_FILE | Location of the main OSRM file | `./data/california-latest.osrm`
 HGT_FILES | Elevation info is automatically downloaded here | `./data`
 
-#### c. Running Locally 
+#### c. Running Locally
 
 Use the below command in the terminal.
 
@@ -347,7 +354,6 @@ Use the below command in the terminal.
 5. If you directly want to work with the _processed_ data then follow section 3 below or you can generate your own as per the above instructions.
 
 _Note: The below steps are to work with the `GLBRt_processed.csv` processed data_
-
 
 ### [3. Working with processed data](#3-working-with-processed-data)
 
